@@ -1,0 +1,14 @@
+# Use the smallest possible base image
+FROM alpine:latest
+
+# Install curl to make the HTTP requests
+RUN apk add --no-cache curl
+
+# Copy our script into the container
+COPY run.sh /run.sh
+
+# Ensure the script has execution permissions
+RUN chmod +x /run.sh
+
+# Start the script
+CMD ["/run.sh"]
